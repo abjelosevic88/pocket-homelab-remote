@@ -300,7 +300,7 @@ func (s *Server) guacParams(m store.Machine) (map[string]string, error) {
 		if o.FontSize == 0 {
 			p["font-size"] = "12"
 		}
-		p["color-scheme"] = firstNonEmpty(o.ColorScheme, "gray-black")
+		p["color-scheme"] = terminalColors(o.ColorScheme)
 		// the Nerd Font in deploy/guacd: eza icons, starship and powerline prompts draw
 		// instead of empty boxes (a plain guacd falls back to its monospace font)
 		p["font-name"] = firstNonEmpty(o.FontName, terminalFont)
@@ -308,6 +308,36 @@ func (s *Server) guacParams(m store.Machine) (map[string]string, error) {
 		p["scrollback"] = "2000"
 	}
 	return p, nil
+}
+
+// terminalPalette is the 16 ANSI colours terminal sessions use. guacd's own palette is the old
+// VGA one (red #993E3E, text #999999), which makes prompts, ls and git look washed out; these
+// are the bright modern colours most terminal apps ship with.
+var terminalPalette = [16]string{
+	"00/00/00", "cd/31/31", "0d/bc/79", "e5/e5/10", "24/72/c8", "bc/3f/bc", "11/a8/cd", "e5/e5/e5",
+	"66/66/66", "f1/4c/4c", "23/d1/8b", "f5/f5/43", "3b/8e/ea", "d6/70/d6", "29/b8/db", "ff/ff/ff",
+}
+
+// terminalColors turns a machine's colour choice into a full guacd color-scheme: its text and
+// background on top of terminalPalette. A value with ":" is already a guacd scheme and passes as is.
+func terminalColors(choice string) string {
+	if strings.Contains(choice, ":") {
+		return choice
+	}
+	fg, bg := "cc/cc/cc", "00/00/00"
+	switch choice {
+	case "white-black":
+		fg = "ff/ff/ff"
+	case "green-black":
+		fg = "23/d1/8b"
+	case "black-white":
+		fg, bg = "1f/1f/1f", "ff/ff/ff"
+	}
+	parts := []string{"foreground: rgb:" + fg, "background: rgb:" + bg}
+	for i, c := range terminalPalette {
+		parts = append(parts, fmt.Sprintf("color%d: rgb:%s", i, c))
+	}
+	return strings.Join(parts, "; ")
 }
 
 // terminalFont is the font terminal sessions use unless a machine chooses another.
