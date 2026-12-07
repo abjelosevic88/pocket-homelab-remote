@@ -70,13 +70,6 @@ func (s *Server) Router() http.Handler {
 			r.Post("/machines/{id}/wake", s.handleWake)
 			r.Post("/machines/{id}/connect", s.handleConnect)
 			r.Post("/machines/{id}/trust-again", s.handleForgetHostKey)
-
-			// saved commands (commands_api.go)
-			r.Get("/commands", s.handleListCommands)
-			r.Post("/commands", s.handleCreateCommand)
-			r.Put("/commands/{id}", s.handleUpdateCommand)
-			r.Delete("/commands/{id}", s.handleDeleteCommand)
-			r.Post("/commands/{id}/run", s.handleRunCommand)
 			r.Post("/agents/pair-link", s.handleAgentPairLink)
 			r.Get("/tailnet", s.handleTailnet)
 

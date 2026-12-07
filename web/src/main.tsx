@@ -13,7 +13,6 @@ import Login from './pages/Login'
 import Machines from './pages/Machines'
 import Files from './pages/Files'
 import Sessions from './pages/Sessions'
-import Commands from './pages/Commands'
 import Connect from './pages/Connect'
 import Settings from './pages/Settings'
 
@@ -37,7 +36,6 @@ function App() {
         <Route path="/" element={<Machines />} />
         <Route path="/machines/:id/files" element={<Files />} />
         <Route path="/sessions" element={<Sessions />} />
-        <Route path="/commands" element={<Commands />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

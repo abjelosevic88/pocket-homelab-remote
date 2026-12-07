@@ -423,7 +423,6 @@ func (s *Server) handleDeleteMachine(w http.ResponseWriter, r *http.Request) {
 		s.fail(w, err, "delete machine")
 		return
 	}
-	_ = s.store.DeleteMachineCommands(ctx, actorID(ctx), id)
 	s.statusMu.Lock()
 	delete(s.status, id)
 	s.statusMu.Unlock()

@@ -272,4 +272,3 @@ span.block { display: block; }
 .mf-way { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); }
 .mf-way.on { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); background: var(--accent-soft); }
 .mf-way .mf-switch { font-weight: 600; min-width: 130px; }
-.cmd-output { max-height: 50vh; white-space: pre-wrap; word-break: break-word; margin-top: 10px; }

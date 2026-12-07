@@ -54,7 +54,7 @@ Host networking lets Wake-on-LAN reach your home network and keeps guacd on `127
 
 ## With Pocket Core
 
-Set `CORE_URL` and `CORE_REGISTRATION_KEY` and Remote joins the box: people sign in with Pocket Core, and "Save to Pocket Files" reaches each person's own Pocket Files with nothing to paste. Other Pocket apps can see your computers and the session log (`remote:read`: Pocket AI, Day, dashboards) wake one (`remote:wake`: "wake my PC") or run one of the commands you saved on it (`remote:run`: a Smart button in Pocket Devices; never the text, the output or anything unsaved); no link ever reaches a session, files or a password. Events on the bus: `remote.session_started`, `remote.session_ended`, `remote.machine_woken`, `remote.command_run`, `remote.file_saved`. Without Core, Pocket Files can be connected directly with a URL and a token; the Core-only choices stay visible, greyed out.
+Set `CORE_URL` and `CORE_REGISTRATION_KEY` and Remote joins the box: people sign in with Pocket Core, and "Save to Pocket Files" reaches each person's own Pocket Files with nothing to paste. Other Pocket apps can see your computers and the session log (`remote:read`: Pocket AI, Day, dashboards) or wake one (`remote:wake`: "wake my PC"); no link ever reaches a session, files or a password. Events on the bus: `remote.session_started`, `remote.session_ended`, `remote.machine_woken`, `remote.file_saved`. Without Core, Pocket Files can be connected directly with a URL and a token; the Core-only choices stay visible, greyed out.
 
 ## Develop
 

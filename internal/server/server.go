@@ -57,7 +57,6 @@ type Server struct {
 	viaDial  map[int64]*sync.Mutex // one sign-in at a time per in-between computer
 	jumpMode map[int64]string      // machine id → tcp | nc, the way through that worked
 
-	running  runningCommands // saved commands running now (commands_api.go)
 	agentsMu sync.Mutex
 	agents   map[int64]*agentConn // agent id → its link (agents.go)
 
