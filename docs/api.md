@@ -12,6 +12,10 @@ JSON over HTTP under `/api/v1`. Authenticate with the session cookie, a personal
 | `POST /machines/{id}/check` | Check it now |
 | `POST /machines/{id}/wake` | Send the Wake-on-LAN signal; it is then looked for every 5 s for two minutes |
 | `POST /machines/{id}/trust-again` | Forget its SSH identity (after a reinstall) |
+| `GET /commands?machine_id=` | Saved commands (all, or one computer's) with their last run (`last_run_at`, `last_ok`, `last_exit`, `last_output` (4 KiB), `last_by`) |
+| `POST /commands` | Save one: `machine_id`, `name` (≤ 80), `command` (≤ 4000, run in the sign-in user's shell), `timeout_s` (1..3600, default 60) |
+| `PUT/DELETE /commands/{id}` | Change (`name`, `command`, `timeout_s`, `sort`; it stays on its computer) or delete one |
+| `POST /commands/{id}/run` | Run it over SSH: `{"wait_ms"}` (0..60000, default 30000) → `{ok, done, exit, output, took_ms, message}`. A run lives on to its time limit whoever started it; `done: false` = still running when the wait ended (its outcome lands on the command). The same command never runs twice at once. Event `remote.command_run` |
 | `GET /tailnet` | Devices on the box's tailnet (admins) |
 
 ```json
@@ -61,8 +65,9 @@ Over the link (internal/agentlink): many byte streams with flow control. Pocket 
 |---|---|
 | `remote:read` | `GET /overview`, `GET /machines`, `GET /machines/{id}`, `GET /sessions`, `POST /machines/{id}/check` |
 | `remote:wake` | `POST /machines/{id}/wake` |
+| `remote:run` | `GET /commands` (id, name, computer, last run time and ok: never the text or output), `POST /commands/{id}/run` (no `output` in the answer) |
 
-No link reaches a session, the tunnel, files or settings.
+No link reaches a session, the tunnel, files or settings, and none can save, change or read a command: `remote:run` runs only what you saved.
 
 ## Events
 

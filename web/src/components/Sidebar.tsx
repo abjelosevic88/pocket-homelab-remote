@@ -18,6 +18,7 @@ export function Sidebar({ onCreate, onNavigate, machines, tailnet }: { onCreate:
   const nav: { to: string; label: string; icon: string; end?: boolean; count?: string; badge?: string }[] = [
     { to: '/', label: 'Computers', icon: 'monitor', end: true, count: machines ? `${online.length}/${machines.length}` : undefined },
     { to: '/sessions', label: 'Sessions', icon: 'clock', badge: live ? `${live} open` : undefined },
+    { to: '/commands', label: 'Commands', icon: 'terminal' },
   ]
   const go = (url: string) => { onNavigate(); navigate(url) }
   return (

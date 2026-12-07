@@ -19,6 +19,7 @@ import (
 var linkOffers = []core.Offer{
 	{Scope: "remote:read", Name: "See your computers", Description: "List your computers, whether each one is online right now and your recent remote sessions, for your dashboards, Pocket AI and Day. Never passwords, and never a way in."},
 	{Scope: "remote:wake", Name: "Wake your computers", Description: "Send a Wake-on-LAN signal to one of your computers (\"wake my PC\"). It cannot open a session or see the screen."},
+	{Scope: "remote:run", Name: "Run your saved commands", Description: "Run one of the commands you saved on a computer (Machines → Commands), e.g. from a Smart button in Pocket Devices. It sees their names, never their text or output, and cannot run anything else, open a session or see files."},
 }
 
 // portable is what Pocket Move may copy out and bring in for a person
@@ -47,6 +48,8 @@ var linkRoutes = []linkRoute{
 	{"GET", regexp.MustCompile(`^/api/v1/machines/\d+$`), "remote:read"},
 	{"POST", regexp.MustCompile(`^/api/v1/machines/\d+/check$`), "remote:read"},
 	{"POST", regexp.MustCompile(`^/api/v1/machines/\d+/wake$`), "remote:wake"},
+	{"GET", regexp.MustCompile(`^/api/v1/commands$`), "remote:run"},
+	{"POST", regexp.MustCompile(`^/api/v1/commands/\d+/run$`), "remote:run"},
 }
 
 var errLinkScope = errors.New("outside the link's scope")

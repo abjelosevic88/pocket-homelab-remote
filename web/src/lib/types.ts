@@ -57,3 +57,10 @@ export interface FileEntry { name: string; path: string; dir: boolean; size: num
 export interface Listing { path: string; parent: string; home: string; entries: FileEntry[] }
 
 export interface TailnetListDevice extends TailnetDevice { added_machine_id?: number; kind: Kind; protocol: Protocol; fit: boolean }
+
+/** A shell command saved on a computer, run over SSH (Commands page; a linked app runs it with remote:run). */
+export interface SavedCommand {
+  id: number; machine_id: number; machine_name: string; name: string; command: string; timeout_s: number; sort: number
+  last_run_at: string; last_ok: boolean; last_exit: number; last_output: string; last_by: string; created_at: string; updated_at: string
+}
+export interface CommandResult { ok: boolean; done: boolean; exit: number; output?: string; took_ms: number; message: string }
